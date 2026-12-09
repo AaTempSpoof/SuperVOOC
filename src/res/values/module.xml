@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SuperVOOC</string>
+    <string name="module_description">一加原生充电岛英文样式。作者：酷安 @傻瓜我爱你呀喵</string>
+    <string-array name="xposed_scope">
+        <item>com.oplus.battery</item>
+        <item>com.oplus.athena</item>
+    </string-array>
+</resources>

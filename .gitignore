@@ -1,0 +1,10 @@
+*.apk
+*.zip
+*.jar
+*.class
+*.jks
+*.keystore
+/assets/icon/
+/local.properties
+/.idea/
+/build/
