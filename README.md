@@ -2,21 +2,19 @@
 
 <img src="src/res/drawable-nodpi/supervooc.jpg" width="96" height="96" alt="SuperVOOC 模块图标">
 
-SuperVOOC 是一加手机的 LSPosed 模块，让简体中文等系统语言下的原生充电岛显示英文样式。普通有线充电显示 `Charging`，有线快充显示 `Fast charging`，普通无线充电显示 `Wireless`。VOOC、SUPERVOOC 和 AIRVOOC 使用固件自带的标志。胶囊布局、扫光动画、电量百分比和电池图标均由系统渲染。
+SuperVOOC 是适配 ColorOS 原生充电岛的 LSPosed 模块。简体中文系统下也能显示原生英文充电样式，保留系统的胶囊布局、扫光动画、电量百分比和电池图标。
 
-作者为 [酷安 @傻瓜我爱你呀喵](https://www.coolapk.com/u/33802586)。
+普通有线充电、有线快充和普通无线充电分别显示 `Charging`、`Fast charging` 和 `Wireless`。VOOC、SUPERVOOC 和 AIRVOOC 调用 ColorOS 自带的标志，其中 SUPERVOOC 显示原生绿色标志。
+
+模块作者为酷安 @傻瓜我爱你呀喵。[酷安主页](https://www.coolapk.com/u/33802586)
 
 ## 安装
 
-1. 下载 `SuperVOOC-v1.0.1.apk` 并安装。模块 ZIP 内也包含同一个 APK。[GitHub Releases](https://github.com/AaTempSpoof/SuperVOOC/releases/latest)
+1. 下载并安装 `SuperVOOC-v1.0.1.apk`。若下载的是 ZIP，解压后安装其中的 APK。[GitHub Releases](https://github.com/AaTempSpoof/SuperVOOC/releases/latest)
 2. 在 LSPosed 中启用 **SuperVOOC**，勾选 `com.oplus.battery` 和 `com.oplus.athena` 两个作用域。
-3. 重启手机后，接入充电器即可查看状态栏的充电岛。
+3. 重启后接入充电器，在状态栏查看充电岛。
 
-已在一加 15（PLK110）上的 ColorOS 17 C.80（`PLK110_11.C.80_1800_202610290542`）验证。其他机型与固件版本的兼容性待验证。
-
-## 真机截图
-
-六张截图来自首选语言为简体中文的一加 15。截图中的 `55%` 是原厂测试入口使用的显示值。
+## 充电样式
 
 | 充电类型 | 状态栏截图 |
 | --- | --- |
