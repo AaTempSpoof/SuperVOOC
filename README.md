@@ -24,14 +24,16 @@
 
 ## 充电样式
 
-| 充电类型 | 状态栏截图 |
-| --- | --- |
-| 普通有线充电 | ![Charging](assets/screenshots/01-Charging.png) |
-| 有线快充 | ![Fast charging](assets/screenshots/02-Fast-charging.png) |
-| VOOC 闪充 | ![VOOC](assets/screenshots/03-VOOC.png) |
-| SUPERVOOC 超级闪充 | ![SUPERVOOC](assets/screenshots/04-SUPERVOOC.png) |
-| AIRVOOC 无线闪充 | ![AIRVOOC](assets/screenshots/05-AirVOOC.png) |
-| 普通无线充电 | ![Wireless](assets/screenshots/06-Wireless.png) |
+| 充电类型 | 状态栏截图 | 锁屏动画截图（v1.0.5 测试版） |
+| --- | --- | --- |
+| 普通有线充电 | ![Charging](assets/screenshots/01-Charging.png) | [<img src="assets/lockscreen-screenshots/01-Charging.png" width="240" alt="普通有线充电锁屏动画">](assets/lockscreen-screenshots/01-Charging.png) |
+| 有线快充 | ![Fast charging](assets/screenshots/02-Fast-charging.png) | [<img src="assets/lockscreen-screenshots/02-Fast-charging.png" width="240" alt="有线快充锁屏动画">](assets/lockscreen-screenshots/02-Fast-charging.png) |
+| VOOC 闪充 | ![VOOC](assets/screenshots/03-VOOC.png) | [<img src="assets/lockscreen-screenshots/03-VOOC.png" width="240" alt="VOOC 闪充锁屏动画">](assets/lockscreen-screenshots/03-VOOC.png) |
+| SUPERVOOC 超级闪充 | ![SUPERVOOC](assets/screenshots/04-SUPERVOOC.png) | [<img src="assets/lockscreen-screenshots/04-SUPERVOOC.png" width="240" alt="SUPERVOOC 超级闪充锁屏动画">](assets/lockscreen-screenshots/04-SUPERVOOC.png) |
+| AIRVOOC 无线闪充 | ![AIRVOOC](assets/screenshots/05-AirVOOC.png) | [<img src="assets/lockscreen-screenshots/05-AirVOOC.png" width="240" alt="AIRVOOC 无线闪充锁屏动画">](assets/lockscreen-screenshots/05-AirVOOC.png) |
+| 普通无线充电 | ![Wireless](assets/screenshots/06-Wireless.png) | [<img src="assets/lockscreen-screenshots/06-Wireless.png" width="240" alt="普通无线充电锁屏动画">](assets/lockscreen-screenshots/06-Wireless.png) |
+
+锁屏截图在一加 15 安装 v1.0.5 测试版后，以测试事件触发 ColorOS 原厂动画并直接截屏，仅裁剪动画区域。上方「智能极速充电中」保留原厂中文；图中瓦数是测试输入，并非实测充电功率。
 
 ## 从源码构建
 
