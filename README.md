@@ -2,17 +2,25 @@
 
 <img src="src/res/drawable-nodpi/supervooc.jpg" width="96" height="96" alt="SuperVOOC 模块图标">
 
-SuperVOOC 是适配 ColorOS 原生充电岛的 LSPosed 模块。简体中文系统下也能显示原生英文充电样式，保留系统的胶囊布局、扫光动画、电量百分比和电池图标。
+**【LSPosed】SuperVOOC v1.0.4｜ColorOS 原生充电岛英文显示**
 
-普通有线充电、有线快充和普通无线充电分别显示 `Charging`、`Fast charging` 和 `Wireless`。VOOC、SUPERVOOC 和 AIRVOOC 调用 ColorOS 自带的标志，其中 SUPERVOOC 显示原生绿色标志。
+系统继续用简体中文，只有充电岛显示原厂英文样式。普通充电、快充和无线充电分别显示 `Charging`、`Fast charging`、`Wireless`；VOOC、SUPERVOOC、AIRVOOC 保留原厂标志。胶囊布局、电量百分比和动画照旧。
+
+**v1.0.4 更新：** 扩大不同 ColorOS 固件的适配范围，修复充电岛刚弹出时先显示中文、刷新后才变英文的问题。Battery 1.3.7 已在真机上通过六种原生充电预览，Battery 1.2.8 已通过静态核对和离线回归。
+
+模块只改显示，不改变充电功率，也不会给原本没有原生充电岛的固件新增充电岛。
 
 模块作者为酷安 @傻瓜我爱你呀喵。[酷安主页](https://www.coolapk.com/u/33802586)
 
 ## 安装
 
-1. 下载并安装 `SuperVOOC-v1.0.1.apk`。若下载的是 ZIP，解压后安装其中的 APK。[GitHub Releases](https://github.com/AaTempSpoof/SuperVOOC/releases/latest)
+1. 下载并安装 SuperVOOC 的 APK。若下载的是 ZIP，解压后安装其中的 APK。[GitHub Releases](https://github.com/AaTempSpoof/SuperVOOC/releases/latest)
 2. 在 LSPosed 中启用 **SuperVOOC**，勾选 `com.oplus.battery` 和 `com.oplus.athena` 两个作用域。
 3. 重启后接入充电器，在状态栏查看充电岛。
+
+## 固件兼容
+
+模块在 `com.oplus.battery` 加载时，按参数类型定位 Seedling 的发布与更新接口，适配不同的电池服务进程和构建器类名。首次发布支持 `SeedlingIntent.options` 与 `data` 中的充电卡片，也会在两个已核实的构建器生成卡片时提前转换。已静态核对 Battery 1.2.8、1.3.7 的首发和更新数据、六种充电文案资源及九个原生标志资源。其他固件的适配取决于系统是否提供兼容的原生 Seedling 充电岛和卡片资源。
 
 ## 充电样式
 
@@ -33,10 +41,10 @@ Windows 构建需要 PowerShell、JDK 17、Android SDK 平台 `platforms/android
 .\build.ps1 -SdkRoot 'C:\Android\Sdk' -XposedApiJar 'C:\Dependencies\api-82.jar'
 ```
 
-脚本使用 `%USERPROFILE%\.android\debug.keystore` 签名，也可以用 `-DebugKeystore` 指定本机调试密钥库。构建结果为项目根目录下的 `SuperVOOC-v1.0.1.apk`。覆盖安装要求新旧 APK 的签名证书一致。
+脚本使用 `%USERPROFILE%\.android\debug.keystore` 签名，也可以用 `-DebugKeystore` 指定本机调试密钥库。构建结果为项目根目录下的 `SuperVOOC-v1.0.4.apk`。覆盖安装要求新旧 APK 的签名证书一致。
 
 ## 实现与许可
 
-模块在 `com.oplus.athena` 中加载 `com.oplus.battery` 后，对充电卡片的英文文案和标志资源引用做转换。充电岛继续使用系统的 Seedling 渲染。
+模块按充电卡片的字段、资源名称和原生标志路径识别充电模式，仅转换显示文案与标志引用。胶囊布局、电量和动画继续由 ColorOS 渲染。
 
 模块源码和构建脚本采用 MIT 许可。截图中的商标归各自权利人所有。[MIT License](LICENSE)

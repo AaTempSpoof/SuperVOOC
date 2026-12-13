@@ -29,20 +29,25 @@ final class EnglishChargeCard {
         }
     }
 
-    static boolean apply(JSONObject card, Resources resources) throws JSONException {
-        if (!Boolean.TRUE.equals(card.opt("textShow"))
+    static boolean isTextCard(JSONObject card) {
+        if (card == null || !Boolean.TRUE.equals(card.opt("textShow"))
                 || !Boolean.FALSE.equals(card.opt("imageShow"))) {
             return false;
         }
 
         String imageBase = card.optString("chargeImage");
-        String status = card.optString("chargeStatus");
-        if (status.isEmpty() || !(IMAGE_PREFIX.equals(imageBase)
+        return !card.optString("chargeStatus").isEmpty() && (IMAGE_PREFIX.equals(imageBase)
                 || (IMAGE_PREFIX + "ps_").equals(imageBase)
-                || (IMAGE_PREFIX + "bms_").equals(imageBase))) {
+                || (IMAGE_PREFIX + "bms_").equals(imageBase));
+    }
+
+    static boolean apply(JSONObject card, Resources resources) throws JSONException {
+        if (!isTextCard(card)) {
             return false;
         }
 
+        String imageBase = card.optString("chargeImage");
+        String status = card.optString("chargeStatus");
         // In the stock builder, text-only output contains the image prefix and the localized label.
         Mode selected = null;
         for (Mode mode : Mode.values()) {
