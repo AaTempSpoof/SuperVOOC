@@ -33,13 +33,61 @@ public final class ChargeIslandHook implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam pkg) {
-        if (!BATTERY.equals(pkg.packageName) || pkg.classLoader == null) {
+        if (pkg.classLoader == null) {
+            return;
+        }
+        if ("com.android.systemui".equals(pkg.packageName) && pkg.packageName.equals(pkg.processName)) {
+            hookLogoRenderer(pkg.classLoader, "ChargeLevelAndLogoView", "updateAllIconAndBg");
+            hookLogoRenderer(pkg.classLoader, "FrameChargeLevelAndLogoView", "updateTextLogo");
+            return;
+        }
+        if (!BATTERY.equals(pkg.packageName)) {
             return;
         }
         boolean seedling = hookSeedling(pkg.classLoader);
         boolean builder = hookKnownBuilders(pkg.classLoader);
         if (!seedling && !builder) {
             Log.w(TAG, "No matching charging card hooks in " + pkg.processName);
+        }
+    }
+
+    private static void hookLogoRenderer(ClassLoader loader, String view, String renderer) {
+        try {
+            Class<?> owner = Class.forName("com.oplus.charge.view." + view, false, loader);
+            Method render = owner.getDeclaredMethod(renderer);
+            Field locale = owner.getDeclaredField("currentLocale");
+            if (render.getReturnType() != void.class || Modifier.isStatic(render.getModifiers())
+                    || locale.getType() != String.class || Modifier.isStatic(locale.getModifiers())
+                    || Modifier.isFinal(locale.getModifiers())) {
+                return;
+            }
+            locale.setAccessible(true);
+            hookOnce(render, new XC_MethodHook() {
+                private static final String ORIGINAL = "dev.englishchargingisland.originalLogoLocale";
+
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws IllegalAccessException {
+                    String original = (String) locale.get(param.thisObject);
+                    if (original != null && (original.equals("zh-CN") || original.startsWith("zh-Hans"))) {
+                        // Only the logo renderer reads this view-local field. Tips use system resources.
+                        param.setObjectExtra(ORIGINAL, original);
+                        locale.set(param.thisObject, "en-US");
+                    }
+                }
+
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) throws IllegalAccessException {
+                    // Restore per invocation, including when the original renderer threw.
+                    Object original = param.getObjectExtra(ORIGINAL);
+                    if (original != null) {
+                        locale.set(param.thisObject, original);
+                    }
+                }
+            });
+        } catch (ClassNotFoundException | NoSuchMethodException | NoSuchFieldException ignored) {
+            // Firmware may ship only one renderer, or an incompatible layout.
+        } catch (LinkageError | RuntimeException error) {
+            reportError(view + "." + renderer, error);
         }
     }
 

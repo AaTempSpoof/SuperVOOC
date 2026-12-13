@@ -2,9 +2,11 @@
 
 <img src="src/res/drawable-nodpi/supervooc.jpg" width="96" height="96" alt="SuperVOOC 模块图标">
 
-**【LSPosed】SuperVOOC v1.0.4｜ColorOS 原生充电岛英文显示**
+**【LSPosed】SuperVOOC v1.0.5｜ColorOS 原生充电岛与锁屏充电标志**
 
-系统继续用简体中文，只有充电岛显示原厂英文样式。普通充电、快充和无线充电分别显示 `Charging`、`Fast charging`、`Wireless`；VOOC、SUPERVOOC、AIRVOOC 保留原厂标志。胶囊布局、电量百分比和动画照旧。
+系统继续用简体中文，充电岛显示原厂英文样式。普通充电、快充和无线充电分别显示 `Charging`、`Fast charging`、`Wireless`；VOOC、SUPERVOOC、AIRVOOC 保留原厂标志。胶囊布局、电量百分比和动画照旧。
+
+**v1.0.5 锁屏样式：** 在兼容的 ColorOS 锁屏充电动画中，底部标志和对应的瓦数背景使用原厂英文样式。上方智能快充提示仍跟随系统语言，功率数值、显隐和动画由系统决定。
 
 **v1.0.4 更新：** 扩大不同 ColorOS 固件的适配范围，修复充电岛刚弹出时先显示中文、刷新后才变英文的问题。Battery 1.3.7 已在真机上通过六种原生充电预览，Battery 1.2.8 已通过静态核对和离线回归。
 
@@ -15,8 +17,8 @@
 ## 安装
 
 1. 下载并安装 SuperVOOC 的 APK。若下载的是 ZIP，解压后安装其中的 APK。[GitHub Releases](https://github.com/AaTempSpoof/SuperVOOC/releases/latest)
-2. 在 LSPosed 中启用 **SuperVOOC**，勾选 `com.oplus.battery` 和 `com.oplus.athena` 两个作用域。
-3. 重启后接入充电器，在状态栏查看充电岛。
+2. 在 LSPosed 中启用 **SuperVOOC**。状态栏充电岛勾选 `com.oplus.battery` 和 `com.oplus.athena`。锁屏充电标志另勾选 **系统界面**（`com.android.systemui`），从旧版升级也要检查这个新增作用域。
+3. 重启后接入充电器。锁屏时查看充电动画，解锁后重新插线查看状态栏充电岛。
 
 ## 固件兼容
 
@@ -24,7 +26,7 @@
 
 ## 充电样式
 
-| 充电类型 | 状态栏截图 | 锁屏动画截图（v1.0.5 测试版） |
+| 充电类型 | 状态栏截图 | 锁屏动画截图（v1.0.5） |
 | --- | --- | --- |
 | 普通有线充电 | ![Charging](assets/screenshots/01-Charging.png) | [<img src="assets/lockscreen-screenshots/01-Charging.png" width="240" alt="普通有线充电锁屏动画">](assets/lockscreen-screenshots/01-Charging.png) |
 | 有线快充 | ![Fast charging](assets/screenshots/02-Fast-charging.png) | [<img src="assets/lockscreen-screenshots/02-Fast-charging.png" width="240" alt="有线快充锁屏动画">](assets/lockscreen-screenshots/02-Fast-charging.png) |
@@ -33,7 +35,7 @@
 | AIRVOOC 无线闪充 | ![AIRVOOC](assets/screenshots/05-AirVOOC.png) | [<img src="assets/lockscreen-screenshots/05-AirVOOC.png" width="240" alt="AIRVOOC 无线闪充锁屏动画">](assets/lockscreen-screenshots/05-AirVOOC.png) |
 | 普通无线充电 | ![Wireless](assets/screenshots/06-Wireless.png) | [<img src="assets/lockscreen-screenshots/06-Wireless.png" width="240" alt="普通无线充电锁屏动画">](assets/lockscreen-screenshots/06-Wireless.png) |
 
-锁屏截图在一加 15 安装 v1.0.5 测试版后，以测试事件触发 ColorOS 原厂动画并直接截屏，仅裁剪动画区域。上方「智能极速充电中」保留原厂中文；图中瓦数是测试输入，并非实测充电功率。
+锁屏截图在一加 15 安装 v1.0.5 后，以测试事件触发 ColorOS 原厂动画并直接截屏，仅裁剪动画区域。上方「智能极速充电中」保留原厂中文；图中瓦数是测试输入，并非实测充电功率。
 
 ## 从源码构建
 
@@ -43,7 +45,7 @@ Windows 构建需要 PowerShell、JDK 17、Android SDK 平台 `platforms/android
 .\build.ps1 -SdkRoot 'C:\Android\Sdk' -XposedApiJar 'C:\Dependencies\api-82.jar'
 ```
 
-脚本使用 `%USERPROFILE%\.android\debug.keystore` 签名，也可以用 `-DebugKeystore` 指定本机调试密钥库。构建结果为项目根目录下的 `SuperVOOC-v1.0.4.apk`。覆盖安装要求新旧 APK 的签名证书一致。
+脚本使用 `%USERPROFILE%\.android\debug.keystore` 签名，也可以用 `-DebugKeystore` 指定本机调试密钥库。构建结果为项目根目录下的 `SuperVOOC-v1.0.5.apk`。覆盖安装要求新旧 APK 的签名证书一致。
 
 ## 实现与许可
 

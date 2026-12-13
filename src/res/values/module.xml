@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SuperVOOC</string>
-    <string name="module_description">ColorOS 原生充电岛英文样式。作者：酷安 @傻瓜我爱你呀喵</string>
+    <string name="module_description">ColorOS 原生充电岛和锁屏充电标志英文样式。作者：酷安 @傻瓜我爱你呀喵</string>
     <string-array name="xposed_scope">
         <item>com.oplus.battery</item>
         <item>com.oplus.athena</item>
+        <item>com.android.systemui</item>
     </string-array>
 </resources>

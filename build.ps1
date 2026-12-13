@@ -17,7 +17,7 @@ $buildTools = Join-Path $SdkRoot 'build-tools\37.0.0'
 $androidJar = (Resolve-Path -LiteralPath (Join-Path $SdkRoot 'platforms\android-37.0\android.jar')).ProviderPath
 $xposedJar = (Resolve-Path -LiteralPath $XposedApiJar).ProviderPath
 $keystore = (Resolve-Path -LiteralPath $DebugKeystore).ProviderPath
-$output = Join-Path $PSScriptRoot 'SuperVOOC-v1.0.4.apk'
+$output = Join-Path $PSScriptRoot 'SuperVOOC-v1.0.5.apk'
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('supervooc-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 
